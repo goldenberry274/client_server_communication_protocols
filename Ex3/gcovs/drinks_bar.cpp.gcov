@@ -1,0 +1,919 @@
+        -:    0:Source:drinks_bar.cpp
+        -:    0:Graph:drinks_bar.gcno
+        -:    0:Data:drinks_bar.gcda
+        -:    0:Runs:1
+        -:    1:#include <iostream>
+        -:    2:#include <string>
+        -:    3:#include <cstring>
+        -:    4:#include <sstream>
+        -:    5:#include <unistd.h>
+        -:    6:#include <netinet/in.h>
+        -:    7:#include <sys/socket.h>
+        -:    8:#include <sys/select.h>
+        -:    9:#include <bits/stdc++.h>
+        -:   10:
+        -:   11:#define BUFFER_SIZE 1024
+        -:   12:#define MAX_ATOMS 1000000000000000000LL
+        -:   13:
+        -:   14:using namespace std;
+        -:   15:
+        -:   16:struct AtomWarehouse {
+        -:   17:    long long carbon = 0;
+        -:   18:    long long oxygen = 0;
+        -:   19:    long long hydrogen = 0;
+        -:   20:};
+        -:   21:
+function _Z8send_tcpiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 0 returned 0% blocks executed 0%
+    #####:   22:void send_tcp(int sock, const string& msg) {
+    #####:   23:    send(sock, msg.c_str(), msg.length(), 0);
+call    0 never executed
+call    1 never executed
+call    2 never executed
+    #####:   24:}
+        -:   25:
+function _Z19process_tcp_commandRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiR13AtomWarehouse called 0 returned 0% blocks executed 0%
+    #####:   26:void process_tcp_command(const string& command, int sock, AtomWarehouse& w) {
+    #####:   27:    stringstream ss(command);
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+    #####:   28:    string cmd, type;
+call    0 never executed
+call    1 never executed
+        -:   29:    long long count;
+    #####:   30:    ss >> cmd >> type >> count;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+        -:   31:
+    #####:   32:    if (cmd != "ADD" || ss.fail() || count < 0) {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+branch  3 never executed (fallthrough)
+branch  4 never executed
+call    5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed (throw)
+branch  8 never executed (fallthrough)
+branch  9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed
+branch 12 never executed (fallthrough)
+branch 13 never executed
+    #####:   33:        send_tcp(sock, "ERROR: Invalid format\n");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+    #####:   34:        return;
+        -:   35:    }
+        -:   36:
+    #####:   37:    if (type == "CARBON") {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:   38:        if (w.carbon + count > MAX_ATOMS)
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   39:            send_tcp(sock, "ERROR: Too many CARBON atoms\n");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+        -:   40:        else {
+    #####:   41:            w.carbon += count;
+    #####:   42:            send_tcp(sock, "OK: CARBON = " + to_string(w.carbon) + "\n");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+        -:   43:        }
+    #####:   44:    } else if (type == "OXYGEN") {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:   45:        if (w.oxygen + count > MAX_ATOMS)
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   46:            send_tcp(sock, "ERROR: Too many OXYGEN atoms\n");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+        -:   47:        else {
+    #####:   48:            w.oxygen += count;
+    #####:   49:            send_tcp(sock, "OK: OXYGEN = " + to_string(w.oxygen) + "\n");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+        -:   50:        }
+    #####:   51:    } else if (type == "HYDROGEN") {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:   52:        if (w.hydrogen + count > MAX_ATOMS)
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   53:            send_tcp(sock, "ERROR: Too many HYDROGEN atoms\n");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+        -:   54:        else {
+    #####:   55:            w.hydrogen += count;
+    #####:   56:            send_tcp(sock, "OK: HYDROGEN = " + to_string(w.hydrogen) + "\n");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+        -:   57:        }
+        -:   58:    } else
+    #####:   59:        send_tcp(sock, "ERROR: Unknown atom type\n");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+        -:   60:
+    #####:   61:    cout << "[Warehouse] C=" << w.carbon << ", O=" << w.oxygen << ", H=" << w.hydrogen << endl;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+call   12 never executed
+branch 13 never executed (fallthrough)
+branch 14 never executed (throw)
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed (throw)
+call   18 never executed
+branch 19 never executed (fallthrough)
+branch 20 never executed (throw)
+    #####:   62:}
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+        -:   63:
+function _Z19process_udp_commandRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiR11sockaddr_injR13AtomWarehouse called 0 returned 0% blocks executed 0%
+    #####:   64:void process_udp_command(const string& command, int udp_sock, sockaddr_in& client, socklen_t len, AtomWarehouse& w) {
+    #####:   65:    stringstream ss(command);
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+    #####:   66:    string cmd, molecule;
+call    0 never executed
+call    1 never executed
+        -:   67:    unsigned int count;
+    #####:   68:    string resp = "Request granted";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   69:    ss >> cmd >> molecule >> count;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+    #####:   70:    if (cmd != "DELIVER" || ss.fail()) {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+branch  3 never executed (fallthrough)
+branch  4 never executed
+call    5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed (throw)
+branch  8 never executed (fallthrough)
+branch  9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed
+    #####:   71:        resp = "ERROR: Unknown command\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   72:        sendto(udp_sock, resp.c_str(), resp.size(), 0, (sockaddr*)&client, len);
+call    0 never executed
+call    1 never executed
+call    2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed (throw)
+    #####:   73:        return;
+        -:   74:    }
+    #####:   75:    if (molecule == "WATER") {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:   76:        if (w.hydrogen >= 2 * count && w.oxygen >= 1 * count) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+    #####:   77:            w.hydrogen -= 2 * count;
+    #####:   78:            w.oxygen -= 1 * count;
+    #####:   79:            resp = "OK: WATER delivered\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   80:        } else resp = "ERROR: Not enough atoms\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   81:    } else if (molecule == "CARBON_DIOXIDE") {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:   82:        if (w.carbon >= 1 * count && w.oxygen >= 2 * count) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+    #####:   83:            w.carbon -= 1 * count;
+    #####:   84:            w.oxygen -= 2 * count;
+    #####:   85:            resp = "OK: CARBON DIOXIDE delivered\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   86:        } else resp = "ERROR: Not enough atoms\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   87:    } else if (molecule == "ALCOHOL") {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:   88:        if (w.carbon >= 2 * count && w.hydrogen >= 6 * count && w.oxygen >= 1 * count) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+    #####:   89:            w.carbon -= 2 * count; w.hydrogen -= 6 * count; w.oxygen -= 1 * count;
+    #####:   90:            resp = "OK: ALCOHOL delivered\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   91:        } else resp = "ERROR: Not enough atoms\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   92:    } else if (molecule == "GLUCOSE") {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:   93:        if (w.carbon >= 6 * count && w.hydrogen >= 12 * count && w.oxygen >= 6 * count) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+    #####:   94:            w.carbon -= 6 * count; w.hydrogen -= 12 * count; w.oxygen -= 6 * count;
+    #####:   95:            resp = "OK: GLUCOSE delivered\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   96:        } else resp = "ERROR: Not enough atoms\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+        -:   97:    } else {
+    #####:   98:        resp = "ERROR: Unknown command\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+        -:   99:    }
+        -:  100:
+    #####:  101:    sendto(udp_sock, resp.c_str(), resp.size(), 0, (sockaddr*)&client, len);
+call    0 never executed
+call    1 never executed
+call    2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed (throw)
+    #####:  102:    cout << "[UDP] " << cmd << " → " << resp;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+    #####:  103:    cout << "[Warehouse] C=" << w.carbon << ", O=" << w.oxygen << ", H=" << w.hydrogen << endl;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+call   12 never executed
+branch 13 never executed (fallthrough)
+branch 14 never executed (throw)
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed (throw)
+call   18 never executed
+branch 19 never executed (fallthrough)
+branch 20 never executed (throw)
+    #####:  104:}
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+        -:  105:
+function _Z15count_molueculeRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEER13AtomWarehouse called 0 returned 0% blocks executed 0%
+    #####:  106:int count_moluecule(const string& molecule, AtomWarehouse& w){
+    #####:  107:    int count = 0;
+    #####:  108:    int sub_carbon = 0;
+    #####:  109:    int sub_hydrogen = 0;
+    #####:  110:    int sub_oxygen = 0;
+    #####:  111:    int hydrogen = w.hydrogen;
+    #####:  112:    int oxygen = w.oxygen;
+    #####:  113:    int carbon = w.carbon;
+        -:  114:    
+    #####:  115:    if (molecule == "Water"){
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:  116:        sub_hydrogen = 2;
+    #####:  117:        sub_oxygen = 1;
+        -:  118:
+        -:  119:
+    #####:  120:        while (hydrogen > 0 && oxygen > 0){
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed
+branch  3 never executed
+    #####:  121:            hydrogen -= sub_hydrogen;
+    #####:  122:            oxygen -= sub_oxygen;
+    #####:  123:            count++;
+        -:  124:        }
+        -:  125:    }
+    #####:  126:    else if (molecule == "Glucose"){
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:  127:        sub_carbon = 6;
+    #####:  128:        sub_hydrogen = 12;
+    #####:  129:        sub_oxygen = 6;
+        -:  130:
+    #####:  131:        while (hydrogen > 0 && oxygen > 0 && carbon > 0){
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed
+branch  5 never executed
+    #####:  132:            hydrogen -= sub_hydrogen;
+    #####:  133:            oxygen -= sub_oxygen;
+    #####:  134:            carbon -= sub_carbon;
+    #####:  135:            count++;
+        -:  136:        }
+        -:  137:    }
+    #####:  138:    else if (molecule == "Alcohol"){
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:  139:        sub_carbon = 2;
+    #####:  140:        sub_hydrogen = 6;
+    #####:  141:        sub_oxygen = 1;
+    #####:  142:        while (hydrogen > 0 && oxygen > 0 && carbon > 0){
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed
+branch  5 never executed
+    #####:  143:            hydrogen -= sub_hydrogen;
+    #####:  144:            oxygen -= sub_oxygen;
+    #####:  145:            carbon -= sub_carbon;
+    #####:  146:            count++;
+        -:  147:        }
+        -:  148:    }
+    #####:  149:    else if (molecule == "Carbon Dioxide"){
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:  150:        sub_carbon = 1;
+    #####:  151:        sub_oxygen = 2;
+    #####:  152:        while (oxygen > 0 && carbon > 0){
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed
+branch  3 never executed
+    #####:  153:            oxygen -= sub_oxygen;
+    #####:  154:            carbon -= sub_carbon;
+    #####:  155:            count++;
+        -:  156:        }
+        -:  157:    }
+        -:  158:    else
+    #####:  159:        return -1;
+        -:  160:
+        -:  161:
+    #####:  162:    return count;
+        -:  163:}
+function _Z25proccess_keyboard_commandRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEER13AtomWarehouse called 0 returned 0% blocks executed 0%
+    #####:  164:void proccess_keyboard_command(const string& cmd, AtomWarehouse& w){
+        -:  165:
+    #####:  166:    if (cmd == "GEN SOFT DRINK"){
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:  167:        int drink_num = min({count_moluecule("Water",w), count_moluecule("Glucose",w),
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+    #####:  168:                            count_moluecule("Carbon Dioxide", w)});
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+call   10 never executed
+call   11 never executed
+    #####:  169:        cout << "You can create " << drink_num << " soft drinks" << endl;
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+        -:  170:    }
+    #####:  171:    else if (cmd == "GEN VODKA"){
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:  172:        int drink_num = min({count_moluecule("Water",w), count_moluecule("Glucose",w),
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+    #####:  173:                            count_moluecule("Alcohol", w)});
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+call   10 never executed
+call   11 never executed
+    #####:  174:        cout << "You can create " << drink_num << " vodkas" << endl;
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+        -:  175:    }
+    #####:  176:    else if (cmd == "GEN CHAMPAGNE"){
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:  177:        int drink_num = min({count_moluecule("Water",w), count_moluecule("Carbon Dioxide",w),
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+call   12 never executed
+call   13 never executed
+call   14 never executed
+    #####:  178:                            count_moluecule("Alcohol", w)});
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+call   10 never executed
+call   11 never executed
+    #####:  179:        cout << "You can create " << drink_num << " champagnes" << endl;
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+        -:  180:    }
+        -:  181:    else {
+    #####:  182:        cout << "Unknown drink recieved" << endl;
+call    0 never executed
+call    1 never executed
+        -:  183:    }
+    #####:  184:}
+        -:  185:
+        -:  186:
+function main called 1 returned 100% blocks executed 6%
+        1:  187:int main(int argc, char* argv[]) {
+        1:  188:    if (argc != 3) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+        1:  189:        cerr << "Usage: " << argv[0] << " <TCP_PORT> <UDP_PORT>\n";
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+call    3 returned 100%
+branch  4 taken 100% (fallthrough)
+branch  5 taken 0% (throw)
+call    6 returned 100%
+branch  7 taken 100% (fallthrough)
+branch  8 taken 0% (throw)
+        1:  190:        return 1;
+        -:  191:    }
+        -:  192:
+    #####:  193:    int tcp_port = stoi(argv[1]);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+    #####:  194:    int udp_port = stoi(argv[2]);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+        -:  195:
+    #####:  196:    int tcp_sock = socket(AF_INET, SOCK_STREAM, 0);
+call    0 never executed
+    #####:  197:    int udp_sock = socket(AF_INET, SOCK_DGRAM, 0);
+call    0 never executed
+        -:  198:
+    #####:  199:    if (tcp_sock < 0 || udp_sock < 0) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+    #####:  200:        perror("Socket creation failed");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  201:        return 1;
+        -:  202:    }
+        -:  203:
+    #####:  204:    sockaddr_in tcp_addr{}, udp_addr{};
+    #####:  205:    tcp_addr.sin_family = AF_INET;
+    #####:  206:    tcp_addr.sin_addr.s_addr = INADDR_ANY;
+    #####:  207:    tcp_addr.sin_port = htons(tcp_port);
+        -:  208:
+    #####:  209:    udp_addr.sin_family = AF_INET;
+    #####:  210:    udp_addr.sin_addr.s_addr = INADDR_ANY;
+    #####:  211:    udp_addr.sin_port = htons(udp_port);
+        -:  212:
+    #####:  213:    if (bind(tcp_sock, (sockaddr*)&tcp_addr, sizeof(tcp_addr)) < 0) {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:  214:        perror("TCP bind failed");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  215:        return 1;
+        -:  216:    }
+        -:  217:
+    #####:  218:    if (bind(udp_sock, (sockaddr*)&udp_addr, sizeof(udp_addr)) < 0) {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:  219:        perror("UDP bind failed");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  220:        return 1;
+        -:  221:    }
+        -:  222:
+    #####:  223:    listen(tcp_sock, 5);
+call    0 never executed
+    #####:  224:    cout << "Server running - TCP on port " << tcp_port << ", UDP on port " << udp_port << endl;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+call   12 never executed
+branch 13 never executed (fallthrough)
+branch 14 never executed (throw)
+        -:  225:
+        -:  226:    fd_set master, read_fds;
+    #####:  227:    FD_ZERO(&master);
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:  228:    FD_SET(tcp_sock, &master);
+    #####:  229:    FD_SET(udp_sock, &master);
+    #####:  230:    FD_SET(STDIN_FILENO, &master);
+    #####:  231:    int maxfd = max(max(tcp_sock, udp_sock), STDIN_FILENO);
+call    0 never executed
+call    1 never executed
+        -:  232:
+    #####:  233:    AtomWarehouse warehouse;
+        -:  234:
+        -:  235:while (true) {
+    #####:  236:    read_fds = master;
+    #####:  237:    if (select(maxfd + 1, &read_fds, nullptr, nullptr, nullptr) == -1) {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+branch  3 never executed (fallthrough)
+branch  4 never executed
+    #####:  238:        perror("select");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  239:        break;
+        -:  240:    }
+        -:  241:
+    #####:  242:    for (int i = 0; i <= maxfd; ++i) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:  243:        if (!FD_ISSET(i, &read_fds)) continue;
+branch  0 never executed (fallthrough)
+branch  1 never executed
+        -:  244:
+    #####:  245:        if (i == tcp_sock) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  246:            int newfd = accept(tcp_sock, nullptr, nullptr);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  247:            if (newfd >= 0) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  248:                FD_SET(newfd, &master);
+    #####:  249:                if (newfd > maxfd) maxfd = newfd;
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  250:                cout << "[TCP] New connection accepted (fd=" << newfd << ")" << endl;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+        -:  251:            }
+    #####:  252:        } else if (i == udp_sock) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  253:            sockaddr_in client{};
+    #####:  254:            socklen_t len = sizeof(client);
+    #####:  255:            char buf[BUFFER_SIZE] = {0};
+    #####:  256:            recvfrom(udp_sock, buf, sizeof(buf), 0, (sockaddr*)&client, &len);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  257:            process_udp_command(string(buf), udp_sock, client, len, warehouse);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+        -:  258:          
+    #####:  259:        } else if (i == STDIN_FILENO) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  260:            char buf[BUFFER_SIZE] = {0};
+    #####:  261:            if (fgets(buf, sizeof(buf), stdin) != NULL) {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+branch  3 never executed (fallthrough)
+branch  4 never executed
+    #####:  262:                buf[strcspn(buf, "\n")] = '\0'; // remove newline
+    #####:  263:                proccess_keyboard_command(buf, warehouse);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+        -:  264:            }
+        -:  265:        } else {
+        -:  266:            // Handles TCP and UDS-STREAM active connections
+    #####:  267:            char buffer[BUFFER_SIZE] = {0};
+    #####:  268:            int nbytes = recv(i, buffer, sizeof(buffer), 0);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  269:            if (nbytes <= 0) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  270:                close(i);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  271:                FD_CLR(i, &master);
+    #####:  272:                cout << "[TCP/UDS-STREAM] Connection closed (fd=" << i << ")" << endl;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+        -:  273:            } else {
+    #####:  274:                process_tcp_command(string(buffer), i, warehouse);  // You could route this based on fd origin
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+        -:  275:            }
+        -:  276:        }
+        -:  277:    }
+    #####:  278:}
+    #####:  279:    close(tcp_sock);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  280:    close(udp_sock);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  281:    return 0;
+        -:  282:}
+        -:  283:

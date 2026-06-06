@@ -1,0 +1,59 @@
+File '/usr/include/c++/13/bits/basic_string.tcc'
+Lines executed:0.00% of 12
+Branches executed:0.00% of 6
+Taken at least once:0.00% of 6
+Calls executed:0.00% of 9
+Creating '#usr#include#c++#13#bits#basic_string.tcc.gcov'
+
+File '/usr/include/c++/13/bits/stl_iterator_base_types.h'
+Lines executed:0.00% of 1
+No branches
+No calls
+Creating '#usr#include#c++#13#bits#stl_iterator_base_types.h.gcov'
+
+File '/usr/include/c++/13/bits/stl_iterator_base_funcs.h'
+Lines executed:0.00% of 3
+No branches
+No calls
+Creating '#usr#include#c++#13#bits#stl_iterator_base_funcs.h.gcov'
+
+File '/usr/include/c++/13/bits/basic_string.h'
+Lines executed:75.00% of 4
+Branches executed:100.00% of 4
+Taken at least once:75.00% of 4
+Calls executed:100.00% of 5
+Creating '#usr#include#c++#13#bits#basic_string.h.gcov'
+
+File '/usr/include/c++/13/bits/move.h'
+Lines executed:0.00% of 2
+No branches
+No calls
+Creating '#usr#include#c++#13#bits#move.h.gcov'
+
+File '/usr/include/c++/13/bits/new_allocator.h'
+Lines executed:100.00% of 2
+No branches
+No calls
+Creating '#usr#include#c++#13#bits#new_allocator.h.gcov'
+
+File '/usr/include/c++/13/bits/allocator.h'
+Lines executed:100.00% of 2
+No branches
+Calls executed:50.00% of 4
+Creating '#usr#include#c++#13#bits#allocator.h.gcov'
+
+File 'molecule_requester.cpp'
+Lines executed:78.43% of 51
+Branches executed:81.08% of 74
+Taken at least once:43.24% of 74
+Calls executed:72.09% of 43
+Creating 'molecule_requester.cpp.gcov'
+
+File '/usr/include/c++/13/bits/char_traits.h'
+Lines executed:83.33% of 6
+Branches executed:100.00% of 2
+Taken at least once:50.00% of 2
+No calls
+Creating '#usr#include#c++#13#bits#char_traits.h.gcov'
+
+Lines executed:62.65% of 83

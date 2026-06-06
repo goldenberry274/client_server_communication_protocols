@@ -1,0 +1,407 @@
+        -:    0:Source:atom_warehouse.cpp
+        -:    0:Graph:atom_warehouse.gcno
+        -:    0:Data:atom_warehouse.gcda
+        -:    0:Runs:1
+        -:    1:#include <iostream>
+        -:    2:#include <string>
+        -:    3:#include <cstring>
+        -:    4:#include <sstream>
+        -:    5:#include <map>
+        -:    6:#include <vector>
+        -:    7:#include <unistd.h>
+        -:    8:#include <netinet/in.h>
+        -:    9:#include <sys/socket.h>
+        -:   10:#include <sys/types.h>
+        -:   11:#include <sys/select.h>
+        -:   12:
+        -:   13:#define MAX_ATOMS 1000000000000000000LL
+        -:   14:#define BUFFER_SIZE 1024
+        -:   15:
+        -:   16:using namespace std;
+        -:   17:
+        -:   18:struct AtomWarehouse {
+        -:   19:    unsigned int carbon = 0;
+        -:   20:    unsigned int oxygen = 0;
+        -:   21:    unsigned int hydrogen = 0;
+        -:   22:};
+        -:   23:
+function _Z12send_messageiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 0 returned 0% blocks executed 0%
+    #####:   24:void send_message(int client_sock, const string& msg) {
+    #####:   25:    send(client_sock, msg.c_str(), msg.length(), 0);
+call    0 never executed
+call    1 never executed
+call    2 never executed
+    #####:   26:}
+function _Z12print_statusR13AtomWarehouse called 0 returned 0% blocks executed 0%
+    #####:   27:void print_status(AtomWarehouse& warehouse){
+        -:   28:    cout << "[Warehouse Status] "
+    #####:   29:     << "CARBON = " << warehouse.carbon << ", "
+call    0 never executed
+call    1 never executed
+call    2 never executed
+    #####:   30:     << "OXYGEN = " << warehouse.oxygen << ", "
+call    0 never executed
+call    1 never executed
+call    2 never executed
+    #####:   31:     << "HYDROGEN = " << warehouse.hydrogen << endl;
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+    #####:   32:}
+function _Z15process_commandRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiR13AtomWarehouse called 0 returned 0% blocks executed 0%
+    #####:   33:void process_command(const string& command, int client_sock, AtomWarehouse& warehouse) {
+    #####:   34:    stringstream ss(command);
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+    #####:   35:    string cmd, atom;
+call    0 never executed
+call    1 never executed
+        -:   36:    unsigned int amount;
+        -:   37:
+    #####:   38:    ss >> cmd >> atom >> amount;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+        -:   39:
+    #####:   40:    if (cmd != "ADD" || ss.fail()) {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+branch  3 never executed (fallthrough)
+branch  4 never executed
+call    5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed (throw)
+branch  8 never executed (fallthrough)
+branch  9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed
+    #####:   41:        send_message(client_sock, "ERROR: Invalid command format\n");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+    #####:   42:        return;
+        -:   43:    }
+        -:   44:
+    #####:   45:    if (atom == "CARBON") {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+        -:   46:        if (warehouse.carbon + amount > MAX_ATOMS)
+        -:   47:            send_message(client_sock, "ERROR: Too many CARBON atoms\n");
+        -:   48:        else {
+    #####:   49:            warehouse.carbon += amount;
+    #####:   50:            send_message(client_sock, "OK: CARBON = " + to_string(warehouse.carbon) + "\n");
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed (throw)
+call    7 never executed
+branch  8 never executed (fallthrough)
+branch  9 never executed (throw)
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+    #####:   51:            print_status(warehouse);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+        -:   52:        }
+    #####:   53:    } else if (atom == "OXYGEN") {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+        -:   54:        if (warehouse.oxygen + amount > MAX_ATOMS)
+        -:   55:            send_message(client_sock, "ERROR: Too many OXYGEN atoms\n");
+        -:   56:        else {
+    #####:   57:            warehouse.oxygen += amount;
+    #####:   58:            send_message(client_sock, "OK: OXYGEN = " + to_string(warehouse.oxygen) + "\n");
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed (throw)
+call    7 never executed
+branch  8 never executed (fallthrough)
+branch  9 never executed (throw)
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+    #####:   59:            print_status(warehouse);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+        -:   60:        }
+    #####:   61:    } else if (atom == "HYDROGEN") {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+        -:   62:        if (warehouse.hydrogen + amount > MAX_ATOMS)
+        -:   63:            send_message(client_sock, "ERROR: Too many HYDROGEN atoms\n");
+        -:   64:        else {
+    #####:   65:            warehouse.hydrogen += amount;
+    #####:   66:            send_message(client_sock, "OK: HYDROGEN = " + to_string(warehouse.hydrogen) + "\n");
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed (throw)
+call    7 never executed
+branch  8 never executed (fallthrough)
+branch  9 never executed (throw)
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+    #####:   67:            print_status(warehouse);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+        -:   68:        }
+        -:   69:    } else {
+    #####:   70:        send_message(client_sock, "ERROR: Unknown atom type\n");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+        -:   71:    }
+    #####:   72:}
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+        -:   73:
+function main called 1 returned 100% blocks executed 11%
+        1:   74:int main(int argc, char* argv[]) {
+        1:   75:    if (argc != 2) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+        1:   76:        cerr << "Usage: " << argv[0] << " <port>" << endl;
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+call    3 returned 100%
+branch  4 taken 100% (fallthrough)
+branch  5 taken 0% (throw)
+call    6 returned 100%
+branch  7 taken 100% (fallthrough)
+branch  8 taken 0% (throw)
+call    9 returned 100%
+branch 10 taken 100% (fallthrough)
+branch 11 taken 0% (throw)
+        1:   77:        return 1;
+        -:   78:    }
+        -:   79:
+    #####:   80:    int port = stoi(argv[1]);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+    #####:   81:    int server_sock = socket(AF_INET, SOCK_STREAM, 0);
+call    0 never executed
+    #####:   82:    if (server_sock < 0) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   83:        perror("Socket creation failed");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   84:        return 1;
+        -:   85:    }
+        -:   86:
+    #####:   87:    sockaddr_in server_addr{};
+    #####:   88:    server_addr.sin_family = AF_INET;
+    #####:   89:    server_addr.sin_addr.s_addr = INADDR_ANY;
+    #####:   90:    server_addr.sin_port = htons(port);
+        -:   91:
+    #####:   92:    if (bind(server_sock, (sockaddr*)&server_addr, sizeof(server_addr)) < 0) {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:   93:        perror("Bind failed");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   94:        return 1;
+        -:   95:    }
+        -:   96:
+    #####:   97:    if (listen(server_sock, 5) < 0) {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:   98:        perror("Listen failed");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   99:        return 1;
+        -:  100:    }
+        -:  101:
+    #####:  102:    cout << "Server listening on port " << port << endl;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+        -:  103:
+        -:  104:    fd_set master_set, read_fds;
+    #####:  105:    int fdmax = server_sock;
+    #####:  106:    FD_ZERO(&master_set);
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:  107:    FD_SET(server_sock, &master_set);
+        -:  108:
+    #####:  109:    AtomWarehouse warehouse;
+        -:  110:
+        -:  111:    while (true) {
+    #####:  112:        read_fds = master_set;
+        -:  113:
+    #####:  114:        if (select(fdmax + 1, &read_fds, nullptr, nullptr, nullptr) == -1) {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+branch  3 never executed (fallthrough)
+branch  4 never executed
+    #####:  115:            perror("select");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  116:            exit(4);
+call    0 never executed
+        -:  117:        }
+        -:  118:
+    #####:  119:        for (int i = 0; i <= fdmax; ++i) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:  120:            if (FD_ISSET(i, &read_fds)) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  121:                if (i == server_sock) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  122:                    int newfd = accept(server_sock, nullptr, nullptr);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  123:                    if (newfd == -1) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  124:                        perror("accept");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+        -:  125:                    } else {
+    #####:  126:                        FD_SET(newfd, &master_set);
+    #####:  127:                        if (newfd > fdmax) fdmax = newfd;
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  128:                        cout << "New connection accepted (fd=" << newfd << ")" << endl;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+        -:  129:                    }
+        -:  130:                } else {
+        -:  131:                    char buffer[BUFFER_SIZE];
+    #####:  132:                    memset(buffer, 0, BUFFER_SIZE);
+    #####:  133:                    int nbytes = recv(i, buffer, sizeof(buffer), 0);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  134:                    if (nbytes <= 0) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  135:                        close(i);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  136:                        FD_CLR(i, &master_set);
+    #####:  137:                        cout << "Connection closed (fd=" << i << ")" << endl;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+        -:  138:                    } else {
+    #####:  139:                        string cmd(buffer);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  140:                        process_command(cmd, i, warehouse);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  141:                    }
+call    0 never executed
+call    1 never executed
+        -:  142:                }
+        -:  143:            }
+        -:  144:        }
+    #####:  145:    }
+        -:  146:
+        -:  147:    close(server_sock);
+        -:  148:    return 0;
+        -:  149:}

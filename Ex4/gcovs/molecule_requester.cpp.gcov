@@ -1,0 +1,215 @@
+        -:    0:Source:molecule_requester.cpp
+        -:    0:Graph:molecule_requester.gcno
+        -:    0:Data:molecule_requester.gcda
+        -:    0:Runs:2
+        -:    1:#include <iostream>
+        -:    2:#include <string>
+        -:    3:#include <cstring>
+        -:    4:#include <unistd.h>
+        -:    5:#include <arpa/inet.h>
+        -:    6:#include <netdb.h>
+        -:    7:#include <sys/socket.h>
+        -:    8:
+        -:    9:#define BUFFER_SIZE 1024
+        -:   10:
+        -:   11:using namespace std;
+        -:   12:
+function main called 2 returned 100% blocks executed 67%
+        2:   13:int main(int argc, char* argv[]) {
+        2:   14:    if (argc != 3) {
+branch  0 taken 50% (fallthrough)
+branch  1 taken 50%
+        1:   15:        cerr << "Usage: " << argv[0] << " <server_ip_or_hostname> <port>\n";
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+call    3 returned 100%
+branch  4 taken 100% (fallthrough)
+branch  5 taken 0% (throw)
+call    6 returned 100%
+branch  7 taken 100% (fallthrough)
+branch  8 taken 0% (throw)
+        1:   16:        return 1;
+        -:   17:    }
+        -:   18:
+        2:   19:    string hostname = argv[1];
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        1:   20:    string port_str = argv[2];
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        -:   21:
+        -:   22:    // יצירת סוקט UDP
+        1:   23:    int sockfd = socket(AF_INET, SOCK_DGRAM, 0);
+call    0 returned 100%
+        1:   24:    if (sockfd < 0) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   25:        perror("ERROR opening socket");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   26:        return 1;
+        -:   27:    }
+        -:   28:
+        -:   29:    // שימוש ב-getaddrinfo
+        1:   30:    struct addrinfo hints{}, *res, *p;
+        1:   31:    memset(&hints, 0, sizeof(hints));
+        1:   32:    hints.ai_family = AF_INET;         // IPv4
+        1:   33:    hints.ai_socktype = SOCK_DGRAM;    // UDP
+        -:   34:
+        1:   35:    int status = getaddrinfo(hostname.c_str(), port_str.c_str(), &hints, &res);
+call    0 returned 100%
+call    1 returned 100%
+call    2 returned 100%
+branch  3 taken 100% (fallthrough)
+branch  4 taken 0% (throw)
+        1:   36:    if (status != 0) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   37:        cerr << "getaddrinfo error: " << gai_strerror(status) << endl;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed (throw)
+call    7 never executed
+branch  8 never executed (fallthrough)
+branch  9 never executed (throw)
+    #####:   38:        return 1;
+        -:   39:    }
+        -:   40:
+        -:   41:    // ננסה את הכתובות עד שנמצא תקינה
+        1:   42:    sockaddr_storage server_addr{};
+        -:   43:    socklen_t server_len;
+       1*:   44:    for (p = res; p != nullptr; p = p->ai_next) {
+branch  0 taken 100%
+branch  1 taken 0% (fallthrough)
+        1:   45:        if (p->ai_family == AF_INET && p->ai_socktype == SOCK_DGRAM) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+branch  2 taken 100% (fallthrough)
+branch  3 taken 0%
+        1:   46:            memcpy(&server_addr, p->ai_addr, p->ai_addrlen);
+        1:   47:            server_len = p->ai_addrlen;
+        1:   48:            break;
+        -:   49:        }
+        -:   50:    }
+        -:   51:
+        1:   52:    if (p == nullptr) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   53:        cerr << "Failed to resolve server address\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   54:        freeaddrinfo(res);
+call    0 never executed
+    #####:   55:        return 1;
+        -:   56:    }
+        -:   57:
+        1:   58:    freeaddrinfo(res);
+call    0 returned 100%
+        -:   59:
+        1:   60:    cout << "Connected to server at " << hostname << ":" << port_str << " via UDP\n";
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+call    3 returned 100%
+branch  4 taken 100% (fallthrough)
+branch  5 taken 0% (throw)
+call    6 returned 100%
+branch  7 taken 100% (fallthrough)
+branch  8 taken 0% (throw)
+call    9 returned 100%
+branch 10 taken 100% (fallthrough)
+branch 11 taken 0% (throw)
+call   12 returned 100%
+branch 13 taken 100% (fallthrough)
+branch 14 taken 0% (throw)
+        1:   61:    cout << "Type molecule delivery commands (e.g., DELIVER WATER)\n";
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        1:   62:    cout << "Type 'exit' to quit.\n\n";
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        -:   63:
+        1:   64:    string input;
+call    0 returned 100%
+        -:   65:    char buffer[BUFFER_SIZE];
+        -:   66:
+        -:   67:    while (true) {
+        5:   68:        cout << "> ";
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        5:   69:        getline(cin, input);
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        5:   70:        if (input == "exit") break;
+call    0 returned 100%
+branch  1 taken 20% (fallthrough)
+branch  2 taken 80%
+        -:   71:
+        -:   72:        // שליחת הבקשה
+       4*:   73:        if (sendto(sockfd, input.c_str(), input.length(), 0,
+call    0 returned 100%
+call    1 returned 100%
+call    2 returned 100%
+branch  3 taken 100% (fallthrough)
+branch  4 taken 0% (throw)
+        4:   74:                   (struct sockaddr*)&server_addr, server_len) < 0) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   75:            perror("ERROR sending UDP packet");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   76:            continue;
+        -:   77:        }
+        -:   78:
+        -:   79:        // קבלת תגובה מהשרת
+        4:   80:        memset(buffer, 0, BUFFER_SIZE);
+        4:   81:        int n = recvfrom(sockfd, buffer, BUFFER_SIZE - 1, 0,
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        4:   82:                         (struct sockaddr*)&server_addr, &server_len);
+       4*:   83:        if (n < 0) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   84:            perror("ERROR receiving UDP response");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   85:            continue;
+        -:   86:        }
+        -:   87:
+        4:   88:        cout << "[Server] " << buffer;
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+call    3 returned 100%
+branch  4 taken 100% (fallthrough)
+branch  5 taken 0% (throw)
+        4:   89:    }
+        -:   90:
+        1:   91:    close(sockfd);
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        1:   92:    return 0;
+        1:   93:}
+call    0 returned 100%
+call    1 returned 100%
+call    2 returned 100%
+call    3 never executed
+call    4 never executed
+call    5 never executed

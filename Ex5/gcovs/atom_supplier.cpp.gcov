@@ -1,0 +1,365 @@
+        -:    0:Source:atom_supplier.cpp
+        -:    0:Graph:atom_supplier.gcno
+        -:    0:Data:atom_supplier.gcda
+        -:    0:Runs:2
+        -:    1:#include <iostream>
+        -:    2:#include <string>
+        -:    3:#include <cstring>
+        -:    4:#include <ctype.h>
+        -:    5:#include <unistd.h>
+        -:    6:#include <arpa/inet.h>
+        -:    7:#include <netdb.h>
+        -:    8:#include <sys/socket.h>
+        -:    9:#include <sys/un.h>
+        -:   10:#include <algorithm>
+        -:   11:
+        -:   12:#define BUFFER_SIZE 1024
+        -:   13:
+        -:   14:using namespace std;
+        -:   15:
+function _Z17connect_to_serverRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi called 0 returned 0% blocks executed 0%
+    #####:   16:int connect_to_server(const string& hostname, int port) {
+        -:   17:    int sockfd;
+    #####:   18:    struct addrinfo hints{}, *res, *p;
+        -:   19:
+    #####:   20:    memset(&hints, 0, sizeof(hints));
+    #####:   21:    hints.ai_family = AF_INET;         // IPv4
+    #####:   22:    hints.ai_socktype = SOCK_STREAM;   // TCP
+        -:   23:
+    #####:   24:    string port_str = to_string(port);
+call    0 never executed
+    #####:   25:    int status = getaddrinfo(hostname.c_str(), port_str.c_str(), &hints, &res);
+call    0 never executed
+call    1 never executed
+call    2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed (throw)
+    #####:   26:    if (status != 0) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   27:        cerr << "getaddrinfo error: " << gai_strerror(status) << endl;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed (throw)
+call    7 never executed
+branch  8 never executed (fallthrough)
+branch  9 never executed (throw)
+    #####:   28:        exit(1);
+call    0 never executed
+        -:   29:    }
+        -:   30:
+        -:   31:    // Loop through results and connect to the first we can
+    #####:   32:    for (p = res; p != nullptr; p = p->ai_next) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:   33:        sockfd = socket(p->ai_family, p->ai_socktype, p->ai_protocol);
+call    0 never executed
+    #####:   34:        if (sockfd < 0) continue;
+branch  0 never executed (fallthrough)
+branch  1 never executed
+        -:   35:
+    #####:   36:        if (connect(sockfd, p->ai_addr, p->ai_addrlen) == 0) {
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+branch  3 never executed (fallthrough)
+branch  4 never executed
+    #####:   37:            break;  // Successfully connected
+        -:   38:        }
+        -:   39:
+    #####:   40:        close(sockfd);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+        -:   41:    }
+        -:   42:
+    #####:   43:    if (p == nullptr) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   44:        cerr << "ERROR: Failed to connect to " << hostname << ":" << port << endl;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (throw)
+call   12 never executed
+branch 13 never executed (fallthrough)
+branch 14 never executed (throw)
+    #####:   45:        freeaddrinfo(res);
+call    0 never executed
+    #####:   46:        exit(1);
+call    0 never executed
+        -:   47:    }
+        -:   48:
+    #####:   49:    freeaddrinfo(res);
+call    0 never executed
+    #####:   50:    return sockfd;
+    #####:   51:}
+call    0 never executed
+call    1 never executed
+        -:   52:
+function _Z20interact_with_serveri called 1 returned 100% blocks executed 78%
+        1:   53:void interact_with_server(int sockfd) {
+        1:   54:    string input;
+call    0 returned 100%
+        -:   55:    char buffer[BUFFER_SIZE];
+        -:   56:
+        1:   57:    cout << "Connected to server. Type commands like:\n";
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        1:   58:    cout << "ADD CARBON 2\nADD OXYGEN 1\nADD HYDROGEN 3\nType 'exit' to quit.\n\n";
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        -:   59:
+        -:   60:    while (true) {
+        8:   61:        cout << "> ";
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        8:   62:        getline(cin, input);
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        -:   63:
+        8:   64:        if (input == "exit") break;
+call    0 returned 100%
+branch  1 taken 12% (fallthrough)
+branch  2 taken 88%
+        -:   65:
+        7:   66:        if (send(sockfd, input.c_str(), input.length(), 0) < 0) {
+call    0 returned 100%
+call    1 returned 100%
+call    2 returned 100%
+branch  3 taken 100% (fallthrough)
+branch  4 taken 0% (throw)
+branch  5 taken 0% (fallthrough)
+branch  6 taken 100%
+    #####:   67:            perror("ERROR writing to socket");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   68:            break;
+        -:   69:        }
+        -:   70:
+        7:   71:        memset(buffer, 0, BUFFER_SIZE);
+        7:   72:        int n = recv(sockfd, buffer, BUFFER_SIZE - 1, 0);
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        7:   73:        if (n <= 0) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   74:            cout << "Connection closed by server.\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   75:            break;
+        -:   76:        }
+        -:   77:
+        7:   78:        cout << "[Server] " << buffer;
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+call    3 returned 100%
+branch  4 taken 100% (fallthrough)
+branch  5 taken 0% (throw)
+        7:   79:    }
+        1:   80:}
+call    0 returned 100%
+call    1 never executed
+        -:   81:
+function _Z14connect_to_udsRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 1 returned 100% blocks executed 59%
+        1:   82:int connect_to_uds(const string& uds_file_path) {
+        -:   83:    int sockfd;
+        -:   84:    struct sockaddr_un serv_addr;
+        -:   85:
+        1:   86:    sockfd = socket(AF_UNIX, SOCK_STREAM, 0);
+call    0 returned 100%
+        1:   87:    if (sockfd < 0) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   88:        perror("ERROR opening socket");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   89:        exit(1);
+call    0 never executed
+        -:   90:    }
+        -:   91:
+        1:   92:    memset(&serv_addr, 0, sizeof(serv_addr));
+        1:   93:    serv_addr.sun_family = AF_UNIX;
+        -:   94:
+        1:   95:    if (uds_file_path.empty()) {
+call    0 returned 100%
+branch  1 taken 0% (fallthrough)
+branch  2 taken 100%
+    #####:   96:        cerr << "ERROR: Empty UDS file path\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   97:        exit(1);
+call    0 never executed
+        -:   98:    }
+        1:   99:    strncpy(serv_addr.sun_path, uds_file_path.c_str(), sizeof(serv_addr.sun_path) - 1);
+call    0 returned 100%
+        -:  100:
+        1:  101:    if (connect(sockfd, (struct sockaddr*)&serv_addr, sizeof(serv_addr)) < 0) {
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+branch  3 taken 0% (fallthrough)
+branch  4 taken 100%
+    #####:  102:        perror("ERROR connecting to UDS");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  103:        close(sockfd);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  104:        exit(1);
+call    0 never executed
+        -:  105:    }
+        -:  106:
+        1:  107:    return sockfd;
+        -:  108:}
+        -:  109:
+function _Z9is_numberRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 0 returned 0% blocks executed 0%
+    #####:  110:bool is_number(const string& s) {
+    #####:  111:    return !s.empty() && all_of(s.begin(), s.end(), ::isdigit);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed
+        -:  112:}
+        -:  113:
+function main called 2 returned 100% blocks executed 62%
+        2:  114:int main(int argc, char* argv[]) {
+        2:  115:    string ip_address;
+call    0 returned 100%
+        2:  116:    string uds_path;
+call    0 returned 100%
+        2:  117:    int tcp_port = -1;
+        -:  118:
+        -:  119:    int opt;
+        3:  120:    while ((opt = getopt(argc, argv, "P:T:f:")) != -1) {
+call    0 returned 100%
+branch  1 taken 33%
+branch  2 taken 67% (fallthrough)
+        1:  121:        switch (opt) {
+branch  0 taken 0%
+branch  1 taken 0%
+branch  2 taken 100%
+branch  3 taken 0%
+    #####:  122:            case 'P':
+    #####:  123:                ip_address = optarg;
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  124:                break;
+    #####:  125:            case 'T':
+    #####:  126:                tcp_port = atoi(optarg);
+    #####:  127:                break;
+        1:  128:            case 'f':
+        1:  129:                uds_path = optarg;
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        1:  130:                break;
+    #####:  131:            default:
+    #####:  132:                cerr << "Usage: " << argv[0] << " -P <ip_address> -T <tcp_port> | -f <uds_socket_path>\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+    #####:  133:                return 1;
+        -:  134:        }
+        -:  135:    }
+        -:  136:
+        -:  137:    // Validate mutually exclusive usage
+       2*:  138:    bool using_tcp = (!ip_address.empty() && tcp_port != -1);
+call    0 returned 100%
+branch  1 taken 0% (fallthrough)
+branch  2 taken 100%
+branch  3 never executed (fallthrough)
+branch  4 never executed
+        2:  139:    bool using_uds = !uds_path.empty();
+call    0 returned 100%
+        -:  140:
+       2*:  141:    if ((using_tcp && using_uds) || (!using_tcp && !using_uds)) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 taken 100% (fallthrough)
+branch  5 taken 0%
+branch  6 taken 50% (fallthrough)
+branch  7 taken 50%
+        1:  142:        cerr << "ERROR: You must provide either both -P and -T for TCP mode OR -f for UDS mode, but not both.\n";
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        1:  143:        return 1;
+        -:  144:    }
+        -:  145:
+        -:  146:    int sockfd;
+        1:  147:    if (using_tcp) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:  148:        sockfd = connect_to_server(ip_address, tcp_port);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+        -:  149:    } else {
+        1:  150:        sockfd = connect_to_uds(uds_path);
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        -:  151:    }
+        -:  152:
+        1:  153:    if (sockfd < 0) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:  154:        cerr << "ERROR: Failed to connect.\n";
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:  155:        return 1;
+        -:  156:    }
+        -:  157:
+        1:  158:    interact_with_server(sockfd);
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        1:  159:    close(sockfd);
+call    0 returned 100%
+branch  1 taken 100% (fallthrough)
+branch  2 taken 0% (throw)
+        1:  160:    return 0;
+        2:  161:}
+call    0 returned 100%
+call    1 returned 100%
+call    2 never executed
+call    3 never executed

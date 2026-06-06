@@ -1,0 +1,3 @@
+Carbon = 161
+Oxygen = 81
+Hydrogen = 97
